@@ -1,0 +1,110 @@
+% Documento supplementare per lo studio parametrico sul parametro \lambda:
+% incapsula le cinque tavole compilate da GraficiStudioParametricol.tex in un documento article
+% autonomo (titolo, autori, contesto, Tabella S1 e Figure S1-S5 con didascalie
+% modellate su Elaborato/Corpo/Capitolo4.tex).
+%
+% Compilare da questa cartella (la CWD deve essere la cartella di questo file):
+%   lualatex -shell-escape -interaction=nonstopmode -output-directory=..\..\TikZpdf -jobname=figSSERParametricStudyLambda StudioParametricol.tex
+
+\documentclass[a4paper]{article}
+
+\input{../../../../../Articolo/Corpo/pacchetti.tex}
+\input{../../../../../Articolo/Corpo/definizioni.tex}
+
+\setbool{forcetikzrecompile}{false}
+
+\newcommand\plotsDirectory{../../TikZpdf/}
+\newcommand\plotsJobname{figSSERParametricStudyLambdaPlots}
+\newcommand\plotsPDF{\plotsDirectory\plotsJobname.pdf}
+
+\newcommand\refMainEqSSER{(13)}
+\newcommand\refMainTabSSER{Table~2c}
+\newcommand\refMainTabStudies{Table~3}
+\newcommand\refMainApxPlots{Section~A.4}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplementary Material: Parametric Study on $\lambda$\\[0.4em]
+  {\large Modelling population distribution across cities on spatial\\
+    networks using the kinetic theory of multi-agent systems\par}}
+\author{Valerio Taralli}
+\author{Andrea Tosin}
+\affil{{\small Department of Mathematical Sciences ``G. L. Lagrange'', Politecnico di Torino, Italy}}
+\date{}
+
+\begin{document}
+  \def\compileplots{%
+    \immediate\ShellEscape{%
+      lualatex --shell-escape -interaction=nonstopmode %
+      -output-directory="\plotsDirectory" -jobname="\plotsJobname" GraficiStudioParametricol.tex%
+    }%
+  }
+  \IfFileExists{\plotsPDF}{%
+    \ifbool{forcetikzrecompile}{\compileplots}{\relax}%
+  }{\compileplots}
+
+  \maketitle
+
+  \section*{Parametric study on $\lambda$}
+  This supplementary document presents the complete numerical results of the parametric study on $\lambda$ summarised in Section~3.3.4 and \refMainTabStudies{} of the main article. The analysis is based on the reference configuration for the size-strength emigration rule~\refMainEqSSER{} (in which the latent variable $x$ is reinterpreted as the strength of a city; cf.~\refMainTabSSER{} of the main article), keeping $\alpha = 0.44$ fixed and sampling $N_p = 5$ values of $\lambda$ uniformly in $[0.01,\,0.3]$, with $N_t = 10^7$ time steps ($\Delta t = 10^{-2}$) and $R = 100$ Monte Carlo realisations per configuration. The adopted settings are summarised in Table~\ref{tabParametricStudyLambda}.
+
+  \begin{table}[!htbp]
+    \centering
+    \caption{Parameters of the parametric study on $\lambda$ (cf.~\refMainTabStudies{} of the main article)}
+    \label{tabParametricStudyLambda}
+    \begin{tabular}{lccccc}
+      \toprule
+      & $N_p$ & $\lambda$ & $\alpha$ & $N_t$ & $R$ \\
+      \midrule
+      Parametric study on $\lambda$ & $5$ & $[0.01,\,0.3]$ & $0.44$ & $10^7$ & $100$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  Figures~\ref{figStudioParametricolRETFSDF1}--\ref{figStudioParametricolRETFSE} report the resulting distributions, tail fits, city-size versus degree scatter plots, and time evolutions of the degree-class mean sizes. In each figure, the five rows correspond, from top to bottom, to the five sampled parameter values $\lambda \in \{0.01,\,0.082,\,0.155,\,0.227,\,0.3\}$; the columns compare the simulations on the exact graph topology, those on the approximated random-graph topology, and the $1991$ ISTAT data for Sardinia. Full mathematical definitions of all plots are provided in \refMainApxPlots{} of the main article.
+
+  In summary, as $\lambda$ increases across one order of magnitude:
+  \begin{itemize}
+    \item Figure~\ref{figStudioParametricolRETFSDF1} shows a slight increase in variance, mildly broadening the distribution;
+    \item Figure~\ref{figStudioParametricolRETFSDF2} shows that the Pareto index $\beta$ remains nearly constant, varying by only about $0.05$ on average;
+    \item Figure~\ref{figStudioParametricolRETFSDF3} confirms that the bimodal lognormal fit consistently captures the far tail better than the Pareto fit, while the two coincide near the beginning of the tail;
+    \item Figure~\ref{figStudioParametricolRETFSVsD} shows essentially unchanged scatter and average size-versus-degree behaviour;
+    \item Figure~\ref{figStudioParametricolRETFSE} confirms steady-state convergence in all five cases, with convergence time decreasing as $\lambda$ grows (whereas values $\lambda > 0.3$ lead to an unstable configuration).
+  \end{itemize}
+
+  \begin{figure}[p]
+    \centering
+    \resizebox{\linewidth}{!}{\includegraphics[page=1]{\plotsPDF}}
+    \newcaption{Distributions of the parametric study on $\lambda$ for~\refMainEqSSER{} (size-strength rule) with parameters from Table~\ref{tabParametricStudyLambda} (\refMainTabStudies{} of the main article); for the explanation of the plots, see \refMainApxPlots{} of the main article}{.75\linewidth}
+    \label{figStudioParametricolRETFSDF1}
+  \end{figure}
+
+  \begin{figure}[p]
+    \centering
+    \resizebox{\linewidth}{!}{\includegraphics[page=2]{\plotsPDF}}
+    \newcaption{Pareto fits of the parametric study on $\lambda$ for~\refMainEqSSER{} (size-strength rule) with parameters from Table~\ref{tabParametricStudyLambda} (\refMainTabStudies{} of the main article); for the explanation of the plots, see \refMainApxPlots{} of the main article}{.75\linewidth}
+    \label{figStudioParametricolRETFSDF2}
+  \end{figure}
+
+  \begin{figure}[p]
+    \centering
+    \resizebox{\linewidth}{!}{\includegraphics[page=3]{\plotsPDF}}
+    \newcaption{Pareto and bimodal lognormal fits of the parametric study on $\lambda$ for~\refMainEqSSER{} (size-strength rule) with parameters from Table~\ref{tabParametricStudyLambda} (\refMainTabStudies{} of the main article); for the explanation of the plots, see \refMainApxPlots{} of the main article}{.75\linewidth}
+    \label{figStudioParametricolRETFSDF3}
+  \end{figure}
+
+  \begin{figure}[p]
+    \centering
+    \resizebox{\linewidth}{!}{\includegraphics[page=4]{\plotsPDF}}
+    \newcaption{Mean city size against degree of the parametric study on $\lambda$ for~\refMainEqSSER{} (size-strength rule) with parameters from Table~\ref{tabParametricStudyLambda} (\refMainTabStudies{} of the main article); for the explanation of the plots, see \refMainApxPlots{} of the main article}{.75\linewidth}
+    \label{figStudioParametricolRETFSVsD}
+  \end{figure}
+
+  \begin{figure}[p]
+    \centering
+    \resizebox{\linewidth}{!}{\includegraphics[page=5]{\plotsPDF}}
+    \newcaption{Evolutions of the mean city size by degree class of the parametric study on $\lambda$ for~\refMainEqSSER{} (size-strength rule) with parameters from Table~\ref{tabParametricStudyLambda} (\refMainTabStudies{} of the main article); for the explanation of the plots, see \refMainApxPlots{} of the main article}{.75\linewidth}
+    \label{figStudioParametricolRETFSE}
+  \end{figure}
+\end{document}
